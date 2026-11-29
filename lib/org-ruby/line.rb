@@ -46,9 +46,11 @@ module Orgmode
 
     def slugify
       output_text
+        .to_s
+        .gsub(RegexpHelper.org_link) { Regexp.last_match(:friendly_text) || Regexp.last_match(:url) }
         .downcase
-        .gsub(/\s+/, '-') # replace spaces with -
-        .gsub(/[^a-zA-Z0-9_-]/, '') # remove non-alphanumeric characters
+        .gsub(/[^\p{L}\p{N}\p{M}_]+/u, '-')
+        .gsub(/^-+|-+$/, '')
     end
 
     # Tests if a line is a comment.
