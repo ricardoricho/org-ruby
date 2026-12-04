@@ -106,27 +106,23 @@ module Orgmode
           end
         end
       end
+    end
 
-      describe 'slugify' do
-        it 'return headline text in lowercase' do
-          expect(headline.slugify).to eq 'this-is-a-headline'
-        end
+    describe 'slugify' do
+      it 'get the headline text in downcase replacing spaces with "-"' do
+        expect(headline.slugify).to eq 'this-is-a-headline'
+      end
 
-        it 'return headline text join replacing spaces with "-"' do
-          expect(headline.slugify).to eq 'this-is-a-headline'
-        end
-
-        it 'preserves Unicode letters, numbers, and combining marks' do
+      it 'preserves Unicode letters, numbers, and combining marks' do
           expect(Headline.new("* शीर्षक १").slugify).to eq 'शीर्षक-१'
           expect(Headline.new("* سرخی").slugify).to eq 'سرخی'
           expect(Headline.new("* मिश्रित Heading").slugify).to eq 'मिश्रित-heading'
           expect(Headline.new("* café").slugify).to eq 'café'
-        end
+      end
 
-        it 'extracts link text from org links' do
+      it 'extracts link text or url from org links' do
           expect(Headline.new("* See [[https://example.com/path][My Link]]").slugify).to eq 'see-my-link'
           expect(Headline.new("* [[https://example.com]]").slugify).to eq 'https-example-com'
-        end
       end
     end
   end

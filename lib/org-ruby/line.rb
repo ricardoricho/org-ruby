@@ -46,7 +46,6 @@ module Orgmode
 
     def slugify
       output_text
-        .to_s
         .gsub(RegexpHelper.org_link) { Regexp.last_match(:friendly_text) || Regexp.last_match(:url) }
         .downcase
         .gsub(/[^\p{L}\p{N}\p{M}_]+/u, '-')
